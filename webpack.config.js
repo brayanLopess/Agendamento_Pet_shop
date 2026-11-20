@@ -30,7 +30,7 @@ module.exports = {
     plugins: [
         new HtmlWebpackPlugin({
             template: path.resolve(__dirname, "index.html"),
-            favicon: path.resolve(__dirname, "src", "assets", "favIcon.svg")
+            // favicon: path.resolve(__dirname, "src", "assets", "favIcon.svg")
         }),
         new CopyWebpackPlugin({
             patterns: [
@@ -44,7 +44,8 @@ module.exports = {
             patterns: [
                 {
                     from: path.resolve(__dirname, "src", "assets", "images"),
-                    to: path.resolve(__dirname, "dist", "src", "assets", "images")
+                    to: path.resolve(__dirname, "dist", "src", "assets", "images"),
+                    noErrorOnMissing: true,
                 },
             ]
         }),
@@ -76,7 +77,7 @@ module.exports = {
             },
             {
                 test: /\.(png|jpe?g|gif|svg|webp)$/i,
-                type: "asset/resource",
+                type: "asset/resources",
             },
         ]
     }

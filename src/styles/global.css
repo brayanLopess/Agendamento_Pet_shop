@@ -6,11 +6,13 @@
     --content-brand: #9282FA;
 
     /* Background */
+    --background-body: #14151D;
     --background-primary: #151515;
     --background-secondary: #1E1E1E;
     --background-tertiary: #23252C;
     --background-brand: #9282FA;
     --background-highlights: #BDB4FA;
+    --background-header: #2E2C30;
 
     /* Border */
     --border-primary: #3E3C41;
@@ -25,4 +27,30 @@
     --accent-yellow-light: #756E1B;
     --accent-orange: #F09102;
     --accent-orange-light: #75501B;
+
+    /* Typography */
+    --ff-inter-tight: "Inter Tight", sans-serif;
+    --ff-inter: "Inter", sans-serif;
+    --ff-grotesk: "Space Grotesk", sans-serif;
+
+    --title: bold 100%/1.5rem var(--ff-inter-tight);
+    
+    --header: bold 100%/1rem var(--ff-grotesk);
+
+    --paragraph-medium: medium 100%/0.875rem var(--ff-inter);
+    --paragraph-small: medium 100%/0.75rem var(--ff-inter);
+    --label-large: bold 100%/1rem var(--ff-inter);
+    --label-medium: bold 100%/0.875rem var(--ff-inter);
+    --label-small: bold 100%/0.75rem var(--ff-inter);
+    --link: medium 100%/0.75rem var(--ff-inter);
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--background-body);
 }
