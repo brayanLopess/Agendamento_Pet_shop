@@ -1,0 +1,61 @@
+div.mainHeader {
+
+    & label.dateField {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 0.75rem 0.625rem;
+        background: transparent;
+        border: 1px solid #323238;
+        border-radius: 8px;
+        color: #a8a8b3;
+        cursor: pointer;
+        transition: border-color 0.2s;
+        font: normal 150%/1rem var(--ff-inter);
+
+        &:focus-within,
+        &:hover {
+            border-color: var(--content-brand);
+        }
+
+        & .dateInputClip {
+            display: inline-block;
+            width: 6.4rem;
+            overflow: hidden;
+        }
+
+        & input {
+            width: 10rem;
+            padding: 0;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: inherit;
+            font-size: 1rem;
+            font-family: inherit;
+            cursor: pointer;
+            color-scheme: dark;
+        }
+
+        /* Chrome/Edge/Safari */
+        & input::-webkit-calendar-picker-indicator {
+            display: none;
+        }
+
+        & .icon-calendar {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            color: var(--content-brand);
+        }
+
+        & .icon-chevron {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            color: #fff;
+            pointer-events: none;
+        }
+    }
+}
