@@ -19,8 +19,10 @@
 
     <main>
         <div class="mainHeader">
-            <h1>Sua agenda</h1>
-            <p>Aqui você pode ver todos os clientes e serviços agendados para hoje.</p>
+            <div class="mainHeaderInformationArea">
+                <h1>Sua agenda</h1>
+                <p>Aqui você pode ver todos os clientes e serviços agendados para hoje.</p>
+            </div>
 
             <label class="dateField">
                 <img src="./src/assets/icons/Calendar.svg" alt="Calendário" class="icon-calendar" width="20" height="20">
@@ -33,6 +35,33 @@
                 <path d="m6 9 6 6 6-6"/>
                 </svg>
             </label>
+        </div>
+
+        <div class="mainMorningContent">
+            <div class="morningIconName">
+                <img src="" alt="">
+                <h2>Manhã</h2>
+            </div>
+
+            <div class="morningTime">
+                <span>09h-12h</span>
+            </div>
+
+            <br>
+
+            <div class="morningClients">
+                <div class="client" name="client" id="clientId">
+                    <span id="chosenTimeId" name="chosenTime" class="chosenTimeByClient">09:00</span>
+
+                    <h3 id="animalNameId" name="animalName" class="animalName">Thor /
+                        <h4 id="animalOwnerId" class="animalOwner">Fernanda Costa</h4>
+                    </h3>
+
+                    <h5 id="serviceId" class="service" name="serviceName">Vacinação</h5>
+
+                    <p class="removeAppointment">Remover agendamento</p>
+                </div>
+            </div>
         </div>
     </main>
 

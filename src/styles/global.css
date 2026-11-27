@@ -33,16 +33,16 @@
     --ff-inter: "Inter", sans-serif;
     --ff-grotesk: "Space Grotesk", sans-serif;
 
-    --title: bold 100%/1.5rem var(--ff-inter-tight);
+    --title: bold 1.5rem/133% var(--ff-inter-tight);
     
-    --header: bold 100%/1rem var(--ff-grotesk);
+    --header: bold 1rem/100% var(--ff-grotesk);
 
-    --paragraph-medium: medium 100%/0.875rem var(--ff-inter);
-    --paragraph-small: medium 100%/0.75rem var(--ff-inter);
-    --label-large: bold 100%/1rem var(--ff-inter);
-    --label-medium: bold 100%/0.875rem var(--ff-inter);
-    --label-small: bold 100%/0.75rem var(--ff-inter);
-    --link: medium 100%/0.75rem var(--ff-inter);
+    --paragraph-medium: 500 0.875rem/171% var(--ff-inter);
+    --paragraph-small: 500 0.75rem/133% var(--ff-inter);
+    --label-large: bold 1rem/150% var(--ff-inter);
+    --label-medium: bold 0.875rem/171% var(--ff-inter);
+    --label-small: bold 0.75rem/133% var(--ff-inter);
+    --link: 500 0.75rem/133% var(--ff-inter);
 }
 
 * {
