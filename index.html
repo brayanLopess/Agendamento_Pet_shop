@@ -28,7 +28,6 @@
                 <img src="./src/assets/icons/Calendar.svg" alt="Calendário" class="icon-calendar" width="20" height="20">
 
                 <span class="dateInputClip">
-                    <!-- TODO: Importar a biblioteca dayjs e utilizar ela para atualiar o valor da data para o dia em que o usuário está acessando o site. -->
                     <input type="date" name="date" id="dateInput" value="2026-11-20">
                 </span>
 
@@ -60,7 +59,83 @@
                 </div>
             </div>
         </div>
+
+        <div class="mainAfternoonContent mainContent">
+            <div class="headerAfternoon">
+                <div class="afternoonIconName">
+                    <img src="./src/assets/icons/Afternoon.png" alt="Ícone sol">
+                    <h2>Tarde</h2>
+                    <span>13h-18h</span>
+                </div>
+            </div>
+
+            <div class="afternoonClients">
+                <div class="client divider" id="clientId">
+                    <span id="chosenTimeId" class="chosenTimeByClient">13:00</span>
+
+                    <h3 id="animalNameId" class="animalName" name="animalName" >Mel 
+                        <span id="animalOwnerId" class="animalOwner">/ João Souza</span>
+                    </h3>
+
+                    <h5 id="serviceId" class="service" >Corte de Unhas</h5>
+
+                    <button type="button" class="removeAppointment">Remover agendamento</button>
+                </div>
+
+                <div class="client divider" id="clientId">
+                    <span id="chosenTimeId" class="chosenTimeByClient">14:00</span>
+
+                    <h3 id="animalNameId" class="animalName" name="animalName" >Bella 
+                        <span id="animalOwnerId" class="animalOwner">/ Pedro Martins</span>
+                    </h3>
+
+                    <h5 id="serviceId" class="service" >Aplicação de Anti-pulgas</h5>
+
+                    <button type="button" class="removeAppointment">Remover agendamento</button>
+                </div>
+
+                <div class="client dividerOff" id="clientId">
+                    <span id="chosenTimeId" class="chosenTimeByClient">15:00</span>
+
+                    <h3 id="animalNameId" class="animalName" name="animalName" >Simba 
+                        <span id="animalOwnerId" class="animalOwner">/ Juliana Rocha</span>
+                    </h3>
+
+                    <h5 id="serviceId" class="service" >Tosa Higiênica</h5>
+
+                    <button type="button" class="removeAppointment">Remover agendamento</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="mainNightContent mainContent">
+            <div class="headerNight">
+                <div class="nightIconName">
+                    <img src="./src/assets/icons/Night.png" alt="Ícone sol">
+                    <h2>Noite</h2>
+                    <span>19h-21h</span>
+                </div>
+            </div>
+
+            <div class="nightClients">
+                <div class="client" id="clientId">
+                    <span id="chosenTimeId" class="chosenTimeByClient">20:00</span>
+
+                    <h3 id="animalNameId" class="animalName" name="animalName" >Max 
+                        <span id="animalOwnerId" class="animalOwner">/ Camila Santos</span>
+                    </h3>
+
+                    <h5 id="serviceId" class="service" >Limpeza de Dentes</h5>
+
+                    <button type="button" class="removeAppointment">Remover agendamento</button>
+                </div>
+            </div>
+        </div>
     </main>
+
+    <footer>
+        <button class="newSchedule" id="newScheduleBtn">NOVO AGENDAMENTO</button>
+    </footer>
 
 </body>
 </html>
