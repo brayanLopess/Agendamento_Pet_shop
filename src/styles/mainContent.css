@@ -70,6 +70,12 @@ div.mainContent {
             height: 3rem;
 
             margin-bottom: 0.75rem;
+            padding-bottom: 0.75rem;
+
+            & div.clientInfo {
+                display: flex;
+                align-items: center;
+            }
 
             /* border-bottom: 1px solid var(--border-primary); ALERT: USAR SOMENTE QUANDO TIVER MAIS DE 1 CLIENTE(configurar no js isso, eu acho) */
 
@@ -123,6 +129,37 @@ div.mainContent {
                     cursor: pointer;
                 }
             }
+
+            @media (max-width: 44.375rem) {
+                display: grid;
+                grid-template-columns: 1fr auto;
+                grid-template-areas:
+                    "info info"
+                    "service button";
+                align-items: center;
+                height: auto;
+
+                & div.clientInfo {
+                    grid-area: info;
+                }
+
+                & h5.service {
+                    grid-area: service;
+                    width: auto;
+                    margin-right: 0;
+                }
+
+                & button.removeAppointment {
+                    grid-area: button;
+                    margin-right: 0;
+                }
+            }
         }
+    }
+}
+
+@media (max-width: 44.375rem) {
+    div.mainContent {
+        width: 21.875rem;
     }
 }

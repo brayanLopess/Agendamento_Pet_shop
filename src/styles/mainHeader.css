@@ -9,9 +9,13 @@ main {
         max-width: 100%;
 
         padding-inline: 5rem;
-        padding-block: 5rem;
+        padding-top: 5rem;
 
         margin-bottom: 2rem;
+
+        @media (max-width: 44.375rem) {
+            padding: 0;
+        }
 
         & .mainHeaderInformationArea {
             max-width: 100%;
@@ -96,6 +100,11 @@ main {
                 color: #fff;
                 pointer-events: none;
             }
+
+            @media (max-width: 44.375rem) {
+                align-self: start;
+                margin-top: 2.2rem;
+            }
         }
     }
 }
@@ -103,16 +112,17 @@ main {
 @media (max-width: 44.375rem) {
     div.mainHeader {
         flex-direction: column;
-        background-color: black;
+        align-self: start;
+
+        width: 21.875rem;
+        height: 9rem;
+
+        margin-top: 1rem;
+        margin-inline: 1.25rem;
 
         & div.mainHeaderInformationArea {
-            margin-top: 0.75rem;
-            margin-inline: 1.25rem;
-        }
-
-        & label.dateField {
-            background-color: green;
-            height: 30rem;
+            max-width: 21.875rem;
+            width: 21.875rem;
         }
     }
 }

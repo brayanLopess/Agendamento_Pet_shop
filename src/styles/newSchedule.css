@@ -3,7 +3,7 @@ footer {
     right: 0;
     bottom: 0;
 
-    z-index: 1;
+    z-index: 0;
 
     & button.newSchedule {
         background-color: var(--content-brand);
@@ -24,6 +24,24 @@ footer {
         &:hover {
             box-shadow: 0 0 2.5rem 0 rgba(146, 130, 250, 0.5);
             cursor: pointer;
+        }
+    }
+}
+
+@media (max-width: 44.375rem) {
+    footer {
+        display: flex;
+        justify-content: center;
+        position: relative;
+        
+        max-width: 100%;
+        height: auto;
+
+        background-color: var(--background-tertiary);
+
+        & button.newSchedule {
+            margin-block: 1.125rem;
+            margin-right: 0;
         }
     }
 }
