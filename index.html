@@ -143,6 +143,90 @@
         </div>
     </main>
 
+    <div class="modalSchedule">
+        <h2 class="modalTitle">Agende um atendimento</h2>
+        <p class="modalDescription">Preencha os dados do cliente para realizar o agendamento:</p>
+
+        <form class="modalForm" id="scheduleForm">
+            <div class="field">
+                <label for="tutor">Nome do tutor</label>
+                <div class="inputWrapper">
+                    <img src="./src/assets/icons/User.svg" alt="Pessoa">
+                    <input
+                    type="text"
+                    id="tutor"
+                    name="tutor"
+                    placeholder="Helena Souza"
+                    >
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="petName">Nome do pet</label>
+                <div class="inputWrapper">
+                    <img src="./src/assets/icons/PetPaw.svg" alt="Pata">
+                    <input
+                    type="text"
+                    id="petName"
+                    name="petName"
+                    placeholder="Cheddar"
+                    >
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="phoneNumber">Telefone</label>
+                <div class="inputWrapper">
+                    <img src="./src/assets/icons/Phone.svg" alt="Telefone">
+                    <input
+                    type="tel"
+                    id="phoneNumber"
+                    name="phoneNumber"
+                    placeholder="(00) 0 0000-0000"
+                    >
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="serviceDescription">Descrição do serviço</label>
+                <input
+                type="text"
+                id="tutor"
+                name="tutor"
+                placeholder="Banho e tosa"
+                >
+            </div>
+
+            <div class="field">
+                <label for="date">Data</label>
+                <div class="inputWrapper">
+                    <label aria-label="Escolher data" class="dateField">
+                        <img src="./src/assets/icons/Calendar.svg" alt="Calendário" class="icon-calendar" width="20" height="20">
+
+                        <span class="dateInputClip">
+                            <input type="date" name="date" id="dateInput" value="2026-11-20">
+                        </span>
+
+                        <img src="./src/assets/icons/DownArrow.svg" alt="Seta para baixo" class="iconChevron" width="20" height="20">
+                        <path d="m6 9 6 6 6-6"/>
+                    </label>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="time">Hora</label>
+                <div class="inputWrapper">
+                    <img src="./src/assets/icons/User.svg" alt="Pessoa">
+                    <input
+                    type="time"
+                    id="time"
+                    name="time"
+                    >
+                </div>
+            </div>
+        </form>
+    </div>
+
     <footer>
         <button class="newSchedule" id="newScheduleBtn">NOVO AGENDAMENTO</button>
     </footer>
