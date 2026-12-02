@@ -1,0 +1,161 @@
+div.modalOverlay {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(6px);
+}
+
+div.modalSchedule {
+    display: flex;
+    flex-direction: column;
+
+    background-color: var(--background-tertiary);
+
+    max-width: 100%;
+    width: 29.8125rem;
+
+    max-height: 100%;
+    height: 44.75rem;
+
+    padding: 2.5rem;
+    margin-bottom: 1.75rem;
+
+    border-radius: 0.75rem;
+
+    & h2.modalTitle {
+        font: var(--title);
+        color: var(--content-primary);
+    }
+
+    & p.modalDescription {
+        font: var(--paragraph-medium);
+        color: var(--content-secondary);
+
+        margin-bottom: 1.75rem;
+    }
+}
+
+form.modalForm {
+
+    & div.dateAndHour {
+        display: flex;
+        gap: 1rem;
+
+        height: 4.75rem;
+
+        & div.field {
+            flex: 1;
+            width: auto;
+        }
+    }
+
+    & div.field {
+        display: flex;
+        flex-direction: column;
+
+        width: 24.8125rem;
+        height: 4.75rem;
+        margin-bottom: 1rem;
+
+        & > label {
+            font: var(--label-medium);
+            color: var(--content-primary);
+
+            margin-bottom: 0.25rem;
+        }
+
+        & div.inputWrapper {
+            position: relative;
+
+            & .icon {
+                position: absolute;
+                left: 0.75rem;
+                top: 50%;
+                transform: translateY(-50%);
+                pointer-events: none;
+            }
+            
+            & > input {
+                width: 100%;
+
+                font: 500 1rem/150% var(--ff-inter);
+                color: var(--content-secondary);
+
+                border: none;
+                border-radius: 0.5rem;
+
+                background-color: var(--background-tertiary);
+
+                outline: 1px solid var(--border-primary);
+                padding: 0.75rem 0.75rem 0.75rem 2.75rem;
+            }
+        }
+    }
+
+    & div.fieldDescription {
+        display: flex;
+        flex-direction: column;
+
+        width: 24.8125rem;
+        height: 6.8125rem;
+        margin-bottom: 1rem;
+
+        & label {
+            font: var(--label-medium);
+            color: var(--content-primary);
+
+            margin-bottom: 0.25rem;
+        }
+
+        & textarea.description {
+            flex: 1;
+            width: 100%;
+
+            font: 500 1rem/150% var(--ff-inter);
+            color: var(--content-secondary);
+
+            border: none;
+            border-radius: 0.5rem;
+
+            background-color: var(--background-tertiary);
+
+            outline: 1px solid var(--border-primary);
+            padding: 0.75rem;
+
+            resize: none;
+        }
+    }
+
+    & div.formBtnAlignment {
+        display: flex;
+
+        max-width: 100%;
+        width: 100%;
+
+        margin-top: 1.75rem;
+
+        justify-content: right;
+
+        & button#scheduleBtn {
+            width: 7.6875rem;
+            height: 3rem;
+
+            font: var(--label-large);
+            color: #050505;
+
+            border: 0;
+            border-radius: 0.5rem;
+
+            background-color: var(--content-brand);
+
+            &:hover {
+                cursor: pointer;
+            }
+        }
+    } 
+}

@@ -25,14 +25,13 @@
             </div>
 
             <label aria-label="Escolher data" class="dateField">
-                <img src="./src/assets/icons/Calendar.svg" alt="Calendário" class="icon-calendar" width="20" height="20">
+                <img src="./src/assets/icons/Calendar.svg" alt="Calendário" class="iconCalendar" width="20" height="20">
 
                 <span class="dateInputClip">
                     <input type="date" name="date" id="dateInput" value="2026-11-20">
                 </span>
 
                 <img src="./src/assets/icons/DownArrow.svg" alt="Seta para baixo" class="iconChevron" width="20" height="20">
-                <path d="m6 9 6 6 6-6"/>
             </label>
         </div>
 
@@ -143,88 +142,100 @@
         </div>
     </main>
 
-    <div class="modalSchedule">
-        <h2 class="modalTitle">Agende um atendimento</h2>
-        <p class="modalDescription">Preencha os dados do cliente para realizar o agendamento:</p>
+    <div class="modalOverlay">
+        <div class="modalSchedule">
+            <h2 class="modalTitle">Agende um atendimento</h2>
+            <p class="modalDescription">Preencha os dados do cliente para realizar o agendamento:</p>
 
-        <form class="modalForm" id="scheduleForm">
-            <div class="field">
-                <label for="tutor">Nome do tutor</label>
-                <div class="inputWrapper">
-                    <img src="./src/assets/icons/User.svg" alt="Pessoa">
-                    <input
-                    type="text"
-                    id="tutor"
-                    name="tutor"
-                    placeholder="Helena Souza"
-                    >
-                </div>
-            </div>
+                <form class="modalForm" id="scheduleForm">
+                    <div class="field">
+                        <label for="tutor">Nome do tutor</label>
+                        <div class="inputWrapper">
+                            <img src="./src/assets/icons/User.svg" class="icon" alt="Pessoa">
+                            <input
+                            type="text"
+                            id="tutor"
+                            name="tutor"
+                            placeholder="Helena Souza"
+                            >
+                        </div>
+                    </div>
 
-            <div class="field">
-                <label for="petName">Nome do pet</label>
-                <div class="inputWrapper">
-                    <img src="./src/assets/icons/PetPaw.svg" alt="Pata">
-                    <input
-                    type="text"
-                    id="petName"
-                    name="petName"
-                    placeholder="Cheddar"
-                    >
-                </div>
-            </div>
+                    <div class="field">
+                        <label for="petName">Nome do pet</label>
+                        <div class="inputWrapper">
+                            <img src="./src/assets/icons/PetPaw.svg" class="icon" alt="Pata">
+                            <input
+                            type="text"
+                            id="petName"
+                            name="petName"
+                            placeholder="Cheddar"
+                            >
+                        </div>
+                    </div>
 
-            <div class="field">
-                <label for="phoneNumber">Telefone</label>
-                <div class="inputWrapper">
-                    <img src="./src/assets/icons/Phone.svg" alt="Telefone">
-                    <input
-                    type="tel"
-                    id="phoneNumber"
-                    name="phoneNumber"
-                    placeholder="(00) 0 0000-0000"
-                    >
-                </div>
-            </div>
+                    <div class="field">
+                        <label for="phoneNumber">Telefone</label>
+                        <div class="inputWrapper">
+                            <img src="./src/assets/icons/Phone.svg" class="icon" alt="Telefone">
+                            <input
+                            type="tel"
+                            id="phoneNumber"
+                            name="phoneNumber"
+                            maxlength="16"
+                            inputmode="tel"
+                            placeholder="(00) 0 0000-0000"
+                            >
+                        </div>
+                    </div>
 
-            <div class="field">
-                <label for="serviceDescription">Descrição do serviço</label>
-                <input
-                type="text"
-                id="tutor"
-                name="tutor"
-                placeholder="Banho e tosa"
-                >
-            </div>
+                    <div class="fieldDescription">
+                        <label for="serviceDescription">Descrição do serviço</label>
+                        <textarea 
+                            class="description"
+                            id="serviceDescription"
+                            name="description"
+                            placeholder="Banho e tosa"
+                            ></textarea>
+                    </div>
 
-            <div class="field">
-                <label for="date">Data</label>
-                <div class="inputWrapper">
-                    <label aria-label="Escolher data" class="dateField">
-                        <img src="./src/assets/icons/Calendar.svg" alt="Calendário" class="icon-calendar" width="20" height="20">
+                    <div class="dateAndHour">
+                        <div class="field">
+                            <label for="scheduleDay">Data</label>
+                            <div class="inputWrapper">
+                                <label class="dateField">
+                                    <img src="./src/assets/icons/Calendar.svg" alt="Calendário" class="iconCalendar" width="20" height="20">
 
-                        <span class="dateInputClip">
-                            <input type="date" name="date" id="dateInput" value="2026-11-20">
-                        </span>
+                                    <span class="dateInputClip">
+                                        <input type="date" name="date" id="scheduleDay" value="2026-11-20">
+                                    </span>
 
-                        <img src="./src/assets/icons/DownArrow.svg" alt="Seta para baixo" class="iconChevron" width="20" height="20">
-                        <path d="m6 9 6 6 6-6"/>
-                    </label>
-                </div>
-            </div>
+                                    <img src="./src/assets/icons/DownArrow.svg" alt="Seta para baixo" class="iconChevron" width="20" height="20">
+                                </label>
+                            </div>
+                        </div>
 
-            <div class="field">
-                <label for="time">Hora</label>
-                <div class="inputWrapper">
-                    <img src="./src/assets/icons/User.svg" alt="Pessoa">
-                    <input
-                    type="time"
-                    id="time"
-                    name="time"
-                    >
-                </div>
-            </div>
-        </form>
+                        <div class="field">
+                            <label for="scheduleTime">Hora</label>
+                            <div class="inputWrapper">
+                                <label class="clock">
+                                    <img src="./src/assets/icons/Clock.svg" alt="Relógio" class="iconClock" width="20" height="20">
+
+                                    <span class="dateInputClip">
+                                        <input type="time" name="time" id="scheduleTime">
+                                    </span>
+
+                                    <img src="./src/assets/icons/DownArrow.svg" alt="Seta para baixo" class="iconChevron" width="20" height="20">
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="formBtnAlignment">
+                        <button id="scheduleBtn">AGENDAR</button>
+                    </div>
+            </form>
+        </div>
     </div>
 
     <footer>

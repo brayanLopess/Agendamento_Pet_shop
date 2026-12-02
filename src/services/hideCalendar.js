@@ -1,8 +1,11 @@
-const field = document.querySelector(".dateField")
-const input = field.querySelector("input")
+const fields = document.querySelectorAll(".dateField, .clock")
 
-field.addEventListener("click", () => {
-    try {
-        input.showPicker()
-    } catch{}
+fields.forEach((field) => {
+    const input = field.querySelector("input")
+
+    field.addEventListener("click", () => {
+        try {
+            input.showPicker()
+        } catch {}
+    })
 })
