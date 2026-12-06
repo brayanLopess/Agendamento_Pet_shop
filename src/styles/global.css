@@ -56,6 +56,14 @@ body {
     background-color: var(--background-body);
 }
 
+.displayFlex {
+    display: flex;
+}
+
+.displayOff {
+    display: none;
+}
+
 div.divider {
     border-bottom: 1px solid var(--border-primary);
 }

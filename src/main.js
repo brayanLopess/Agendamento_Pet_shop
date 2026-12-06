@@ -10,6 +10,10 @@ import "./styles/newSchedule.css"
 import "./styles/modal.css"
 
 // JS
+import "./libs/dayjs.js"
+import "./services/openForm.js"
 import "./services/currentDay.js"
 import "./services/hideCalendar.js"
-import "./services/phoneNumberFormatation.js"
+import "./services/phoneNumberFormatting.js"
+import "./services/submitForm.js"
+import "./services/createNewSchedule.js"
