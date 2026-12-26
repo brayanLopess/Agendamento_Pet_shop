@@ -35,8 +35,6 @@ function isTimeTaken(appointments, day, time) {
     })
 }
 
-// const time = timeScheduled.value
-
 function getPeriod(time) {
     const hour = Number(time.split(":")[0])
 
@@ -51,15 +49,64 @@ function getPeriod(time) {
     }
 }
 
+function renderAppointment(appointment) {
+    const period = getPeriod(appointment.time)
+
+    if(period === null) {
+        return
+    }
+
+    const client = document.createElement("div")
+    const clientInfo = document.createElement("div")
+    const chosenTime = document.createElement("span")
+    const animalName = document.createElement("h3")
+    const animalOwner = document.createElement("span")
+    const service = document.createElement("h5")
+    const btn = document.createElement("button")
+
+    client.classList.add("client")
+    clientInfo.classList.add("clientInfo")
+    chosenTime.classList.add("chosenTimeByClient")
+    animalName.classList.add("animalName")
+    animalOwner.classList.add("animalOwner")
+    service.classList.add("service")
+    btn.classList.add("removeAppointment")
+
+    chosenTime.textContent = appointment.time
+    animalName.textContent = appointment.pet
+    animalOwner.textContent = ` / ${appointment.tutor}`
+    service.textContent = appointment.service
+    btn.textContent = "Remover agendamento"
+
+    client.appendChild(clientInfo)
+    clientInfo.appendChild(chosenTime)
+    clientInfo.appendChild(animalName)
+    animalName.appendChild(animalOwner)
+    client.appendChild(service)
+    client.appendChild(btn)
+
+    let list
+
+    if (period === "morning") {
+        list = morningClients
+    } else if (period === "afternoon") {
+        list = afternoonClients
+    } else if (period === "night") {
+        list = nightClients
+    }
+
+    list.appendChild(client)
+}
+
+async function init() {
+    const appointments = await loadAppointments()
+    appointments.forEach(renderAppointment)
+}
+
+init()
+
 form.addEventListener("submit", async (event) => {
     event.preventDefault()
-
-    // const tutorName = document.getElementById("tutor")
-    // const petName = document.getElementById("petName")
-    // const phoneNumber = document.getElementById("phoneNumber")
-    // const serviceDescription = document.getElementById("serviceDescription")
-    // const dayScheduled = document.getElementById("scheduleDay")
-    // const timeScheduled = document.getElementById("scheduleTime")
 
     const appointment = {
         tutor: tutorName.value,
@@ -78,101 +125,12 @@ form.addEventListener("submit", async (event) => {
             return
         }
 
-        const period = getPeriod(appointment.time)
-
-        if(period === null) {
-            alert("Horário fora de funcionamento.")
-            return
-        }
-
-        await createAppointment(appointment)
+        const saved = await createAppointment(appointment)
+        renderAppointment(saved)
         form.reset()
-
-        console.log(getPeriod(appointment.time))
 
         modalForm.classList.remove("displayFlex")
         modalForm.classList.add("displayOff")
-
-        //Creating new client
-        const client = document.createElement("div")
-        const clientInfo = document.createElement("div")
-        const chosenTime = document.createElement("span")
-        const animalName = document.createElement("h3")
-        const animalOwner = document.createElement("span")
-        const service = document.createElement("h5")
-        const btn = document.createElement("button")
-
-        if(period === "morning") {
-            morningClients.classList.add("morningClients")
-            client.classList.add("client")
-            clientInfo.classList.add("clientInfo")
-            chosenTime.classList.add("chosenTimeByClient")
-            animalName.classList.add("animalName")
-            animalOwner.classList.add("animalOwner")
-            service.classList.add("service")
-            btn.classList.add("removeAppointment")
-
-            chosenTime.textContent = appointment.time
-            animalName.textContent = appointment.pet
-            animalOwner.textContent = ` / ${appointment.tutor}`
-            service.textContent = appointment.service
-            btn.textContent = "Remover agendamento"
-
-            morningClients.appendChild(client)
-            client.appendChild(clientInfo)
-            clientInfo.appendChild(chosenTime)
-            clientInfo.appendChild(animalName)
-            animalName.appendChild(animalOwner)
-            client.appendChild(service)
-            client.appendChild(btn)
-        } else if(period === "afternoon") {
-            afternoonClients.classList.add("afternoonClients")
-            client.classList.add("client")
-            clientInfo.classList.add("clientInfo")
-            chosenTime.classList.add("chosenTimeByClient")
-            animalName.classList.add("animalName")
-            animalOwner.classList.add("animalOwner")
-            service.classList.add("service")
-            btn.classList.add("removeAppointment")
-
-            chosenTime.textContent = appointment.time
-            animalName.textContent = appointment.pet
-            animalOwner.textContent = ` / ${appointment.tutor}`
-            service.textContent = appointment.service
-            btn.textContent = "Remover agendamento"
-
-            afternoonClients.appendChild(client)
-            client.appendChild(clientInfo)
-            clientInfo.appendChild(chosenTime)
-            clientInfo.appendChild(animalName)
-            animalName.appendChild(animalOwner)
-            client.appendChild(service)
-            client.appendChild(btn)
-        } else if(period === "night") {
-            nightClients.classList.add("nightClients")
-            client.classList.add("client")
-            clientInfo.classList.add("clientInfo")
-            chosenTime.classList.add("chosenTimeByClient")
-            animalName.classList.add("animalName")
-            animalOwner.classList.add("animalOwner")
-            service.classList.add("service")
-            btn.classList.add("removeAppointment")
-
-            chosenTime.textContent = appointment.time
-            animalName.textContent = appointment.pet
-            animalOwner.textContent = ` / ${appointment.tutor}`
-            service.textContent = appointment.service
-            btn.textContent = "Remover agendamento"
-
-            nightClients.appendChild(client)
-            client.appendChild(clientInfo)
-            clientInfo.appendChild(chosenTime)
-            clientInfo.appendChild(animalName)
-            animalName.appendChild(animalOwner)
-            client.appendChild(service)
-            client.appendChild(btn)
-        }
-
     } catch (error) {
         console.log(error)
     }

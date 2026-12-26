@@ -72,6 +72,10 @@ div.mainContent {
             margin-bottom: 0.75rem;
             padding-bottom: 0.75rem;
 
+            &:not(:last-child) {
+                border-bottom: 1px solid var(--border-primary);
+            }
+
             & div.clientInfo {
                 display: flex;
                 align-items: center;
