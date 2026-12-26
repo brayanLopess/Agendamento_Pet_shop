@@ -13,7 +13,7 @@ const serviceDescription = document.getElementById("serviceDescription")
 const dayScheduled = document.getElementById("scheduleDay")
 const timeScheduled = document.getElementById("scheduleTime")
 
-async function loadAppointments() {
+export async function loadAppointments() {
     try {
         const response = await fetch("http://localhost:3333/appointments")
 
@@ -96,6 +96,19 @@ function renderAppointment(appointment) {
     }
 
     list.appendChild(client)
+
+    btn.addEventListener("click", async () => {
+        try {
+            await fetch(`http://localhost:3333/appointments/${appointment.id}`, {
+                method: "DELETE"
+            })
+
+            client.remove()
+        } catch (error) {
+            console.log(error)
+        }
+
+    })
 }
 
 async function init() {
@@ -117,11 +130,18 @@ form.addEventListener("submit", async (event) => {
         time: timeScheduled.value
     }
 
+    const period = getPeriod(appointment.time)
+
     try {
         const appointments = await loadAppointments()
 
         if(isTimeTaken(appointments, appointment.day, appointment.time)) {
             alert("Já existe um agendamento nesse dia e horário.")
+            return
+        }
+
+        if (period === null) {
+            alert("Horário fora de funcionamento")
             return
         }
 
