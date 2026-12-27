@@ -1,14 +1,4 @@
 {
-  "appointments": [
-    {
-      "tutor": "Heleza Souza teste",
-      "pet": "Cheddar teste",
-      "phone": "(00) 0 0000-0000",
-      "service": "Banho e tosa de teste",
-      "day": "2026-12-25",
-      "time": "23:32",
-      "id": "d16X5YnM0F8"
-    }
-  ],
+  "appointments": [],
   "$schema": "./node_modules/json-server/schema.json"
 }

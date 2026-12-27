@@ -1,5 +1,6 @@
 import { createAppointment } from "./createNewSchedule.js"
 
+const day = document.querySelector("#dateInput")
 const form = document.querySelector("#scheduleForm")
 const modalForm = document.querySelector("#modalForm")
 const morningClients = document.querySelector("#morningClients")
@@ -12,6 +13,12 @@ const phoneNumber = document.getElementById("phoneNumber")
 const serviceDescription = document.getElementById("serviceDescription")
 const dayScheduled = document.getElementById("scheduleDay")
 const timeScheduled = document.getElementById("scheduleTime")
+
+async function init() {
+    renderAppointmentByDay(day.value)
+}
+
+init()
 
 export async function loadAppointments() {
     try {
@@ -99,24 +106,35 @@ function renderAppointment(appointment) {
 
     btn.addEventListener("click", async () => {
         try {
-            await fetch(`http://localhost:3333/appointments/${appointment.id}`, {
+            const response = await fetch(`http://localhost:3333/appointments/${appointment.id}`, {
                 method: "DELETE"
             })
 
+            if(!response.ok) {
+                throw new Error("Não foi possível cancelar o agendamento.")
+            }
+
             client.remove()
         } catch (error) {
-            console.log(error)
+            alert(error)
         }
 
     })
 }
 
-async function init() {
+async function renderAppointmentByDay(day) {
     const appointments = await loadAppointments()
-    appointments.forEach(renderAppointment)
+    const filterDay = appointments.filter((item) => item.day === day)
+
+    morningClients.replaceChildren()
+    afternoonClients.replaceChildren()
+    nightClients.replaceChildren()
+    filterDay.forEach(renderAppointment)
 }
 
-init()
+day.addEventListener("change", () => {
+    renderAppointmentByDay(day.value)
+})
 
 form.addEventListener("submit", async (event) => {
     event.preventDefault()
@@ -146,8 +164,15 @@ form.addEventListener("submit", async (event) => {
         }
 
         const saved = await createAppointment(appointment)
-        renderAppointment(saved)
-        form.reset()
+
+        if(saved.day === day.value) {
+            renderAppointment(saved)
+        }
+
+        tutorName.value = ""
+        petName.value = ""
+        phoneNumber.value = ""
+        serviceDescription.value = ""
 
         modalForm.classList.remove("displayFlex")
         modalForm.classList.add("displayOff")
