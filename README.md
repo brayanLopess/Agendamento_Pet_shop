@@ -130,5 +130,5 @@ Para ver o sistema funcionando por completo, rode o projeto localmente, seguindo
 
 **[Seu nome]**
 
-- GitHub: [@SEU-USUARIO](https://github.com/SEU-USUARIO)
-- LinkedIn: [seu perfil](https://www.linkedin.com/in/SEU-PERFIL)
+- GitHub: [@brayanLopess](https://github.com/brayanLopess)
+- LinkedIn: [seu perfil](https://www.linkedin.com/in/brayanLopes)
